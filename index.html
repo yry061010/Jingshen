@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c1620">
+<title>精神图鉴 PSYCHE | 中央塔台精神评测系统</title>
+
+<style>
+:root{
+  --bg:#0a111c;
+  --panel:#131b29;
+  --panel-light:#1c2637;
+  --border:#303e53;
+  --text:#e5eaf4;
+  --muted:#91a3bc;
+  --accent:#a9bce7;
+  --cyan:#8ed7f4;
+  --green:#79cbb2;
+  --gold:#e6c98d;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#172e45 0%,transparent 55%),
+    #0a111c;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  line-height:1.8;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+#app{
+  max-width:820px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.panel{
+  border:1px solid var(--border);
+  background:rgba(18,26,40,.96);
+  border-radius:20px;
+  padding:32px;
+  box-shadow:0 18px 70px #0004;
+  overflow:hidden;
+}
+
+.mono{
+  font-family:"Courier New",monospace;
+  letter-spacing:1.8px;
+  font-size:11px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.center{
+  text-align:center;
+}
+
+.small{
+  font-size:13px;
+}
+
+.system-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:var(--cyan);
+}
+
+.online{
+  color:var(--green);
+  white-space:nowrap;
+}
+
+.online::before{
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin-right:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.4}
+}
+
+.radar-hero{
+  width:100%;
+  max-width:440px;
+  display:block;
+  margin:20px auto;
+}
+
+.orbit{
+  transform-origin:170px 100px;
+  animation:rotate 35s linear infinite;
+}
+
+.orbit-reverse{
+  transform-origin:170px 100px;
+  animation:rotate 24s linear infinite reverse;
+}
+
+@keyframes rotate{
+  to{transform:rotate(360deg)}
+}
+
+h1,h2,h3,p{
+  margin-top:0;
+}
+
+h1{
+  font-size:clamp(24px,5vw,35px);
+  letter-spacing:2px;
+  line-height:1.5;
+  margin-bottom:10px;
+}
+
+h2{
+  font-size:24px;
+  line-height:1.5;
+}
+
+h3{
+  font-size:18px;
+}
+
+.english-title{
+  font-family:"Courier New",monospace;
+  font-size:11px;
+  letter-spacing:2px;
+  color:#80adc9;
+}
+
+.separator{
+  border:0;
+  border-top:1px solid #303e53;
+  margin:28px 0;
+}
+
+.login-heading{
+  font-size:23px;
+  color:#d6eaf7;
+  text-align:center;
+}
+
+.login-desc{
+  color:#91aac0;
+  text-align:center;
+}
+
+.field-label{
+  display:block;
+  margin:28px 0 10px;
+  color:#9fb5cb;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.name-input{
+  width:100%;
+  background:#0e1928;
+  border:1px solid #38536a;
+  color:#e5f3ff;
+  border-radius:8px;
+  padding:15px 18px;
+  outline:none;
+  transition:.2s;
+}
+
+.name-input:focus{
+  border-color:#8ccce9;
+  box-shadow:0 0 20px #70c9ed19;
+}
+
+.name-input::placeholder{
+  color:#62768c;
+}
+
+.modules{
+  margin:22px 0;
+  padding:16px 19px;
+  border:1px solid #223748;
+  border-radius:8px;
+  background:#101e2b;
+}
+
+.module-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  color:#a8bfce;
+  padding:5px 0;
+}
+
+.module-row span:last-child{
+  color:var(--green);
+  font-family:monospace;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.btn{
+  border:1px solid transparent;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.btn-primary{
+  color:#102033;
+  background:#a9c5e7;
+}
+
+.btn-primary:hover:not(:disabled){
+  background:#c9e5fa;
+  box-shadow:0 0 20px #8bd7f233;
+}
+
+.btn-secondary{
+  background:transparent;
+  color:#b5c6e0;
+  border-color:#3b4a60;
+}
+
+.btn-secondary:hover:not(:disabled){
+  background:#202d40;
+}
+
+.full{
+  width:100%;
+}
+
+.footer{
+  margin-top:26px;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:#64788e;
+}
+
+.question-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#a7b3c8;
+  font-size:14px;
+  gap:12px;
+}
+
+.progress{
+  height:5px;
+  background:#30394b;
+  border-radius:10px;
+  margin:16px 0 34px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#779dcf,#a9bce7);
+  border-radius:10px;
+  transition:width .25s;
+}
+
+.question-title{
+  min-height:76px;
+  margin:0 0 28px;
+  font-size:clamp(22px,4vw,29px);
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  text-align:left;
+  gap:16px;
+  width:100%;
+  min-height:68px;
+  padding:18px;
+  background:#1b2535;
+  color:#e2e8f3;
+  border:1px solid #323e52;
+  border-radius:13px;
+  font-size:16px;
+  transition:.18s;
+}
+
+.option:hover{
+  background:#29364a;
+  border-color:#687d9e;
+}
+
+.option.selected{
+  background:#323e55;
+  border-color:#b2c4ea;
+  box-shadow:0 0 15px #9eb3e010;
+}
+
+.option-letter{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  border-radius:9px;
+  background:#303c51;
+  color:#bac9df;
+  font-weight:600;
+}
+
+.option.selected .option-letter{
+  background:#adbee6;
+  color:#172233;
+}
+
+.option-text{
+  flex:1;
+}
+
+.check{
+  color:#b8cdf4;
+  margin-left:auto;
+}
+
+.navigation{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:28px;
+}
+
+.result-header{
+  text-align:center;
+  padding:10px 0 26px;
+}
+
+.grade-symbol{
+  position:relative;
+  width:155px;
+  height:155px;
+  display:grid;
+  place-items:center;
+  margin:25px auto;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  box-shadow:0 0 35px #9ab8e61a,
+  inset 0 0 30px #9ab8e610;
+}
+
+.grade-symbol::before,
+.grade-symbol::after{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px dashed var(--accent);
+  border-radius:50%;
+  opacity:.55;
+}
+
+.grade-symbol::after{
+  inset:25px;
+  border-style:solid;
+  opacity:.3;
+}
+
+.grade{
+  font-family:Georgia,serif;
+  font-size:59px;
+  color:var(--accent);
+  z-index:1;
+}
+
+.result-identity{
+  font-size:35px;
+  font-weight:700;
+  margin:12px 0 0;
+}
+
+.result-name{
+  font-size:28px;
+  color:var(--accent);
+  margin:0;
+}
+
+.result-caption{
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.subject{
+  display:inline-block;
+  padding:5px 18px;
+  background:#1b303d;
+  border:1px solid #435765;
+  border-radius:6px;
+  margin-top:15px;
+  color:#c9e0f2;
+}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0;
+}
+
+.info-card{
+  min-width:0;
+  padding:19px;
+  background:#14232e;
+  border:1px solid #354956;
+  border-radius:12px;
+}
+
+.info-label{
+  color:#adbfcb;
+  font-size:12px;
+}
+
+.info-value{
+  font-size:22px;
+  font-weight:600;
+  color:var(--accent);
+  margin:6px 0;
+  overflow-wrap:anywhere;
+}
+
+.info-icon{
+  font-size:25px;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.section{
+  margin-top:30px;
+  padding-top:26px;
+  border-top:1px solid #334551;
+}
+
+.section-heading{
+  color:#e9f1f5;
+  margin-bottom:20px;
+  font-size:20px;
+}
+
+.sub-heading{
+  color:var(--accent);
+  font-size:17px;
+  margin:23px 0 8px;
+}
+
+.radar-chart{
+  width:100%;
+  max-width:480px;
+  display:block;
+  margin:0 auto;
+  overflow:visible;
+}
+
+.match-card{
+  background:#14232e;
+  border:1px solid #354956;
+  padding:19px;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.match-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.match-percent{
+  color:var(--accent);
+  font-size:30px;
+  font-weight:600;
+  flex:none;
+}
+
+.match-card.low .match-percent{
+  color:#acc1cb;
+}
+
+.match-bar{
+  height:6px;
+  background:#2c414e;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.match-bar-inner{
+  height:100%;
+  background:var(--accent);
+  border-radius:10px;
+}
+
+.match-card.low .match-bar-inner{
+  background:#8aa5b3;
+}
+
+.preference{
+  margin:22px 0;
+}
+
+.preference-top,
+.preference-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#adbfcb;
+  font-size:12px;
+}
+
+.preference-track{
+  height:4px;
+  background:#3d5361;
+  border-radius:10px;
+  position:relative;
+  margin:15px 5px;
+}
+
+.preference-track::before{
+  position:absolute;
+  content:"";
+  height:12px;
+  width:1px;
+  background:#a0b5c2;
+  top:-4px;
+  left:50%;
+}
+
+.preference-dot{
+  width:11px;
+  height:11px;
+  background:var(--accent);
+  border-radius:50%;
+  position:absolute;
+  top:-3.5px;
+  transform:translateX(-50%);
+  box-shadow:0 0 12px #b9d5ef55;
+}
+
+.letter{
+  background:linear-gradient(145deg,#1b303d,#13212d);
+  border:1px solid #435765;
+  border-radius:14px;
+  padding:25px;
+  margin-top:20px;
+}
+
+.letter p{
+  color:#d6e4ea;
+}
+
+.signature{
+  color:var(--accent);
+  text-align:right;
+  font-style:italic;
+}
+
+.quote{
+  color:var(--accent);
+  font-size:21px;
+  text-align:center;
+  font-weight:600;
+  margin:30px 0 10px;
+}
+
+.rare-label{
+  color:#d5edf4;
+  font-size:13px;
+  letter-spacing:1px;
+  border:1px solid #587684;
+  display:inline-block;
+  padding:5px 13px;
+  border-radius:6px;
+  margin-top:14px;
+}
+
+.notice{
+  color:#a0b4c2;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  padding:12px 24px;
+  border:1px solid #637f8f;
+  border-radius:8px;
+  background:#1b303d;
+  color:#e3f3ff;
+  box-shadow:0 10px 30px #0005;
+  z-index:100;
+  text-align:center;
+}
+
+@media(max-width:600px){
+  #app{
+    padding:14px 12px 35px;
+  }
+  .panel{
+    padding:21px 17px;
+    border-radius:14px;
+  }
+  .system-header{
+    font-size:9px;
+    letter-spacing:.8px;
+  }
+  .option{
+    padding:14px 12px;
+    gap:11px;
+    font-size:15px;
+  }
+  .info-grid{
+    gap:10px;
+  }
+  .info-card{
+    padding:13px;
+  }
+  .info-value{
+    font-size:18px;
+  }
+  .navigation .btn{
+    padding:11px 14px;
+    font-size:14px;
+  }
+  .result-identity{
+    font-size:30px;
+  }
+  .result-name{
+    font-size:24px;
+  }
+  .letter{
+    padding:19px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+body{background:#f5f6f9;color:#18243a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.mast{background:#fcfcfe;border-bottom:1px solid #dce0e8}
+.mast-in{max-width:1120px;min-height:70px;margin:auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.brand,.kicker,.form-meta,.plate-head,.plate figcaption,.quiz-mast{display:flex;align-items:center}
+.brand{gap:10px}.brand b{font:750 21px/1 Arial,sans-serif;letter-spacing:-.8px}.brand span{margin-left:4px;padding-left:13px;border-left:1px solid #cdd3dd;font-size:14px;color:#445069}
+.download{color:#34466b;font-size:14px;text-decoration:none;padding:10px 0}.download:hover{text-decoration:underline}
+#app{max-width:1120px;margin:auto;padding:clamp(32px,8vh,86px) 32px max(38px,env(safe-area-inset-bottom))}
+#login{display:grid;grid-template-columns:1fr 1.05fr;column-gap:clamp(28px,6vw,86px);align-items:center}
+.home-copy{grid-area:1/1}.kicker{gap:9px;margin:0 0 20px;color:#526184;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.35px}.kicker i{width:22px;height:2px;background:#3156cf}
+#home-title{color:#15203a;font-size:clamp(42px,5.1vw,72px);line-height:1.08;letter-spacing:-.045em;margin:0;font-weight:700}
+#home-title span{display:block;color:#3456bd;font:600 clamp(39px,4.9vw,69px)/1.04 Arial,sans-serif;letter-spacing:-.055em}
+.intro{font-size:19px;font-weight:600;margin:24px 0 4px}.intro-sub,.privacy{color:#57647a}.intro-sub{font-size:16px;margin:0;line-height:1.65}
+.plate{isolation:isolate;position:relative;grid-area:1/2/3/3;align-self:stretch;min-height:350px;overflow:hidden;background:linear-gradient(145deg,#14224d 5%,#253f8f 64%,#23377a);color:#e3edff;margin:0;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between}
+.terrain{display:block;width:100%;height:auto;min-height:0;flex:1 1 0;position:absolute;inset:9% 0;width:100%;height:83%}
+.plate-head,.plate figcaption{justify-content:space-between;padding:20px 23px;gap:12px;position:relative;font-size:13px}.plate-head span:first-child{font-weight:650}.plate-head span:last-child{font:12px ui-monospace,monospace;letter-spacing:1.6px;color:#c3d4ff}.plate figcaption{color:#ccdaff;font-size:12px}.plate figcaption i{width:60px;height:6px;border-bottom:1px solid #adc7ff;background:repeating-linear-gradient(to right,#adc7ff 0 1px,transparent 1px 10px)}
+#loginForm{grid-area:2/1;margin-top:24px;padding-top:18px;border-top:1px solid #d5dbe5}
+.form-meta{gap:12px;color:#54637b;font-size:14px;margin-bottom:14px}.form-meta span+span{border-left:1px solid #c7cfde;padding-left:12px;line-height:1}
+#loginForm label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+#subjectName{width:100%;padding:12px 14px;line-height:1.4;min-height:48px;font-size:16px;background:#fff;color:#18243a;border:1px solid #b9c3d3;border-radius:7px}
+.access{margin-top:12px;min-height:48px;width:100%;border:0;border-radius:7px;background:#2d4fb8;color:#fff;font-size:16px;font-weight:650}.access:hover{background:#203c9b}
+.privacy{font-size:13px;margin:9px 0 0}
+:focus-visible{outline:3px solid #638bff;outline-offset:3px}
+#quiz,#result{max-width:780px;margin:auto}#quiz{color:#ecf3f6;background:#111e29;border-color:#334551;box-shadow:none}
+.quiz-mast{justify-content:space-between;gap:14px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid #334551;line-height:1.5}.quiz-mast span{color:#a5b9c6;font-size:14px;overflow-wrap:anywhere;text-align:right}.quiz-mast b{flex:none}
+#quiz .question-header{color:#b8c9d3}#questionNumber{font:600 14px ui-monospace,monospace}#quiz .progress{background:#2c414e;margin:12px 0 26px;height:4px}#quiz .progress-fill{background:#9ecad9}
+#quiz .question-title{min-height:0;line-height:1.5;margin-bottom:20px;font-size:clamp(21px,3.2vw,28px);letter-spacing:-.02em}
+#quiz .option{background:#14232e;color:#e9f1f5;border:1px solid #435765;border-radius:8px;padding:12px 14px;min-height:54px;line-height:1.5;font-size:16px}#quiz .option.selected{background:#24424f;border-color:#9ecad9;box-shadow:inset 2px 0 #9ecad9}
+#quiz .option-letter{width:29px;height:29px;background:#243846;color:#b8c9d3;border-radius:5px;font:600 14px/1 ui-monospace,monospace}#quiz .selected .option-letter{background:#c4dee8;color:#122431}#quiz .check{color:#c4dee8}.options{gap:10px}
+#quiz .btn{min-height:46px;font-size:16px}#quiz .btn-primary{background:#c4dee8;color:#122431}#quiz .btn-secondary{color:#bdd1dc;border-color:#435765;background:#111e29}
+#quiz .footer{color:#a5b9c6;letter-spacing:0;font-size:13px;margin-top:14px}
+.route-back{min-height:44px;align-self:flex-start;background:none;border:0;color:#bddfe9;text-decoration:underline;font-size:15px}
+#result{color:var(--text);overflow-wrap:anywhere}#result .subject{max-width:100%}.toast{bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:700px){
+ .mast-in{min-height:54px;padding:0 20px}.brand svg{width:27px;height:27px}.brand b{font-size:18px}.brand span{padding-left:10px;margin:0}.brand{gap:8px}
+ #app{padding:24px 18px max(28px,env(safe-area-inset-bottom))}#login{display:flex;flex-direction:column;align-items:stretch;max-width:480px;margin:auto}
+ .kicker{margin-bottom:10px;font-size:12px;letter-spacing:1px}#home-title{font-size:clamp(32px,8.8vw,46px)}#home-title span{display:inline-block;margin-left:10px;font-size:.83em}
+ .intro{font-size:17px;margin:14px 0 3px}.intro-sub{font-size:15px}.plate{margin-top:18px;min-height:0;height:clamp(145px,23svh,205px);border-radius:8px}
+ .terrain{height:126%;width:100%;inset:-13% 0}.plate-head,.plate figcaption{padding:9px 12px;font-size:12px}.plate-head span:last-child{letter-spacing:.8px}
+ #loginForm{margin-top:17px;padding:0;border:0}.form-meta{margin-bottom:10px}.privacy{text-align:center}#quiz,#result{border-radius:11px}
+ #quiz{padding:18px 15px}.quiz-mast{margin-bottom:18px}#quiz .navigation{margin-top:20px;display:grid;grid-template-columns:1fr 1.5fr}.question-header{font-size:14px}#quiz .progress{margin:10px 0 20px}
+}
+@media(max-width:360px){.mast-in{padding:0 12px}#app{padding-left:10px;padding-right:10px}#result .info-grid{grid-template-columns:1fr}.plate{height:140px}}
+
+
+/* Shared Central Tower colors across the three screens. */
+body{
+  background:radial-gradient(ellipse at 70% 39%,#142636 0%,#0c1722 36%,#09121b 75%);
+  color:#ecf3f6;
+}
+body .mast{background:#0c1620;border-bottom-color:#27343f}
+body .brand span{color:#a4b6c1;border-color:#354550}
+body .brand svg rect{fill:#213544}
+body .brand svg g{stroke:#c9e8f0}
+body .download{color:#bdd1dc}
+#login{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto;column-gap:6%;align-content:center;min-height:min(570px,70vh);color:#e9f1f5}
+#login::before{content:"";position:absolute;z-index:-1;inset:-1px -12px;background:#0b1620;border-radius:8px}
+@supports selector(body:has(#login)){#login::before{display:none}}
+.gateway-intro{grid-area:1/1;align-self:end}
+.gateway-eyebrow{margin:0 0 19px;color:#a9c6d1;font:500 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:2.1px}
+.gateway-eyebrow span{padding:0 4px;color:#617e91}
+#gateway-title{color:#f1f6f9;font-size:clamp(46px,5.3vw,72px);line-height:1.15;letter-spacing:.055em;font-weight:580;margin:0}
+.gateway-welcome{font-size:clamp(16px,1.65vw,20px);color:#b8c9d3;margin:18px 0 0}
+.gateway-art{grid-area:1/2/3/3;display:grid;place-items:center;align-self:center;pointer-events:none}
+.gateway-art svg{width:100%;height:auto;max-height:435px;display:block}
+#login #loginForm{grid-area:2/1;align-self:start;margin:30px 0 0;padding:23px 0 0;border-top:1px solid #334551;max-width:405px;width:100%}
+#loginForm label{font-size:15px;color:#e3edf2;letter-spacing:.04em;font-weight:500;margin-bottom:8px}
+#login #subjectName{background:#111e29;color:#eff6f8;border:1px solid #435765;border-radius:5px;min-height:49px;padding:12px 15px;caret-color:#cae8f1}
+#login #subjectName::placeholder{color:#91a5b1}
+#login #subjectName:focus-visible{outline:2px solid #9ecad9;outline-offset:2px}
+.gateway-start{display:block;width:100%;min-height:49px;margin-top:12px;border:1px solid #cfe4eb;border-radius:5px;background:#c4dee8;color:#122431;font-weight:650;font-size:16px;letter-spacing:.09em}
+.gateway-start:hover{background:#d7eaf1}.gateway-start:focus-visible{outline-color:#c1e1ef}
+.gateway-meta,.gateway-privacy{margin:12px 0 0;color:#a5b9c6;font-size:13px;line-height:1.5}
+.gateway-meta span{padding:0 8px}.gateway-privacy{margin-top:4px;color:#92a6b3}
+@media(max-width:700px){
+  body:has(#login:not(.hidden)) #app{padding:14px 22px max(26px,env(safe-area-inset-bottom))}
+  #login{display:flex;min-height:0;max-width:430px;margin:auto}
+  .gateway-intro{align-self:center;text-align:center;order:2}
+  .gateway-art{order:1;width:100%;height:clamp(130px,25svh,210px);margin:0 auto 9px}
+  .gateway-art svg{width:auto;max-width:100%;height:100%}
+  .gateway-eyebrow{font-size:12px;letter-spacing:1.65px;margin:0 0 10px}
+  #gateway-title{font-size:clamp(35px,10vw,47px);letter-spacing:.075em}
+  .gateway-welcome{margin:10px 0 0;font-size:16px}
+  #login #loginForm{order:3;max-width:none;margin-top:22px;padding-top:18px}
+  .gateway-meta,.gateway-privacy{text-align:center}
+}
+@media(max-width:700px) and (max-height:620px){
+  .gateway-art{height:110px;margin-bottom:4px}
+  #login #loginForm{margin-top:15px;padding-top:13px}
+}
+
+
+#result{
+  --text:#e9f1f5;
+  --muted:#adbfcb;
+  --cyan:#bddfe9;
+  --green:#a4d4d8;
+  background:#111e29;
+  border-color:#334551;
+}
+#result .btn-primary{background:#c4dee8;color:#122431}
+#result .btn-secondary{background:#111e29;border-color:#435765;color:#bdd1dc}
+#quiz .btn:focus-visible,#quiz .option:focus-visible,#result button:focus-visible{outline-color:#b8dce8}
+@media(hover:hover){
+  #quiz .option:not(.selected):hover,#quiz .btn-secondary:hover:not(:disabled),#result .btn-secondary:hover{
+    background:#203542;border-color:#7e9eae;
+  }
+  #quiz .btn-primary:hover:not(:disabled),#result .btn-primary:hover{background:#d7eaf1}
+}
+</style>
+</head>
+
+<body>
+<header class="mast"><div class="mast-in"><div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#243f9b"/><g stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M7 25 18 8l11 17-11-6z"/><path d="m9 28 9-5 9 5M18 8v11"/></g></svg><b>PSYCHE</b><span>中央塔台</span></div><a href="./index.html" download="index.html" class="download">下载离线版</a></div></header><main id="app">
+
+<!-- ================= 登录界面 ================= -->
+
+<section id="login" aria-labelledby="gateway-title">
+  <div class="gateway-intro">
+    <p class="gateway-eyebrow">CENTRAL TOWER <span>/</span> ASSESSMENT</p>
+    <h1 id="gateway-title">精神图鉴</h1>
+    <p class="gateway-welcome">欢迎登录中央塔台精神评测系统。</p>
+  </div>
+  <div class="gateway-art" aria-hidden="true">
+    <svg viewBox="0 0 480 376" fill="none" focusable="false">
+      <defs>
+        <radialGradient id="signal-light"><stop stop-color="#5fbbde" stop-opacity=".21"/><stop offset=".68" stop-color="#355d80" stop-opacity=".12"/><stop offset="1" stop-color="#153142" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tower-lit" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".46" stop-color="#c8ebf4"/><stop offset="1" stop-color="#528ba3"/></linearGradient>
+        <linearGradient id="tower-shade" x2="1" y2="1"><stop stop-color="#83bacd"/><stop offset=".57" stop-color="#375970"/><stop offset="1" stop-color="#142e42"/></linearGradient>
+        <linearGradient id="wing-lit" x2="1" y2=".8"><stop stop-color="#bedde8"/><stop offset=".55" stop-color="#5d8ea6"/><stop offset="1" stop-color="#2c485f"/></linearGradient>
+      </defs>
+      <ellipse cx="240" cy="186" rx="225" ry="181" fill="url(#signal-light)"/>
+      <g stroke="#a0c9df" opacity=".24">
+        <circle cx="240" cy="187" r="147" stroke-width=".75"/>
+        <circle cx="240" cy="187" r="135" stroke-width="3" stroke-dasharray="1 6.07"/>
+        <circle cx="240" cy="187" r="119" stroke-width=".65"/>
+        <path d="M60 187h52m256 0h52M240 23v32m0 266v31" stroke-width=".8"/>
+      </g>
+      <circle cx="240" cy="187" r="147" stroke="#bcdce6" opacity=".7" stroke-width="1.3" stroke-dasharray="75 390 42 417" transform="rotate(-54 240 187)"/>
+      <g stroke="#96c6d9" stroke-width=".8"><ellipse cx="240" cy="247" rx="100" ry="20" opacity=".3"/><ellipse cx="240" cy="247" rx="76" ry="14" stroke-dasharray="2 4" opacity=".42"/></g>
+      <g stroke-linejoin="round" stroke-width=".8">
+        <path d="M240 71 224 201 179 259 232 234Z" fill="url(#tower-lit)" stroke="#b2d6e3"/>
+        <path d="M240 71 256 201 301 259 248 234Z" fill="url(#tower-shade)" stroke="#709db2"/>
+        <path d="M240 71 248 234 240 247 232 234Z" fill="#a5cddc" stroke="#d1eef4"/>
+        <path d="m224 201 8 33-53 25Z" fill="url(#wing-lit)" stroke="#86afc3"/>
+        <path d="m256 201 45 58-53-25Z" fill="#31536a" stroke="#83a6b8"/>
+      </g>
+      <path d="m240 71-8 163m8-163 8 163" stroke="#f0fbff" stroke-width=".7" opacity=".8"/>
+      <path d="M235 71h10m-5-5v10" stroke="#d5f4ff" stroke-width=".8"/>
+      <circle cx="93" cy="187" r="2.3" fill="#b5dbe8"/>
+      <circle cx="387" cy="187" r="2.3" fill="#b5dbe8"/>
+    </svg>
+  </div>
+  <form id="loginForm">
+    <label for="subjectName">姓名或代号</label>
+    <input id="subjectName" type="text" placeholder="输入档案上的名字" maxlength="24" required autocomplete="off" enterkeyhint="go">
+    <button class="gateway-start" type="submit">开始评测</button>
+    <p class="gateway-meta">38 道题<span>·</span>约 8–12 分钟</p>
+    <p class="gateway-privacy">代号仅用于本机生成的精神档案。</p>
+  </form>
+</section>
+<section id="quiz" class="panel hidden" aria-labelledby="questionTitle"><div class="quiz-mast"><b>精神觉醒鉴定</b><span id="welcomeText"></span></div>
+<div class="question-header"><span id="chapter"></span><span id="questionNumber"></span></div><div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+<h2 id="questionTitle" class="question-title" tabindex="-1"></h2><div id="options" class="options"></div>
+<div class="navigation"><button id="prevBtn" class="btn btn-secondary">上一题</button><button id="nextBtn" class="btn btn-primary">下一题</button></div>
+<div id="answeredText" class="footer"></div></section>
+<section id="result" class="panel hidden"></section>
+
+<div id="toast" class="toast hidden"></div>
+
+</main>
+
+<script>
+"use strict";
+
+/* ==================================================
+   一、完整题库
+   d0-d5：六维精神能力
+   r：哨兵/向导身份倾向
+   p0-p2：精神关系偏好
+   f：精神体族系
+   h：特殊觉醒判断
+================================================== */
+
+const Q = [
+
+["d0","走进一家陌生的咖啡馆，你最先注意到的是？",
+["其他客人的神情与交谈",
+"菜单上有没有想喝的东西",
+"光线、气味、音乐和整个空间的氛围",
+"有没有舒服的位置可以坐下"],[2,0,3,1]],
+
+["r","朋友突然告诉你，今天发生了一件很糟糕的事。你下意识会？",
+["先弄清楚发生了什么，想想能怎么解决",
+"让对方慢慢说，陪伴比答案更重要",
+"问对方需要建议还是需要倾听",
+"先处理眼下最紧迫的麻烦"],[2,-2,-1,1]],
+
+["d1","认真准备了很久的事情，最终没有得到想要的结果。",
+["先允许自己难过一阵，再重新开始",
+"很快投入下一件事，边走边调整",
+"需要相当长的时间才能恢复动力",
+"复盘原因，重新制定计划"],[2,3,0,1]],
+
+["d2","一位很久没联系的朋友突然给你发来一张天空的照片，没有配文。",
+["问问对方最近是不是发生了什么",
+"认真看看照片，顺手分享自己的天空",
+"回一个表情包，轻松地接住话题",
+"觉得照片可能藏着某种未说出口的情绪"],[2,1,0,3]],
+
+["p0","你理想中与亲近之人的相处方式是？",
+["各自生活，但需要的时候总能找到彼此",
+"每天分享许多琐碎的事情",
+"经常见面，却也保留一些私人空间",
+"即使很久不联系，关系也不会改变"],[2,0,1,3]],
+
+["d3","凌晨一点，脑海里突然涌现出许多想法。你会？",
+["任由思绪四处漫游",
+"记下来，决定明天再处理",
+"想办法让自己回到原来的睡眠节奏",
+"顺着最感兴趣的想法继续探索"],[0,2,3,1]],
+
+["d4","计划好的旅行因为天气突然取消了。",
+["回去休息，改天再说",
+"随便选一个新目的地，意外也挺有趣",
+"重新搜索几个合适的备选方案",
+"先失落一会儿，再看看附近有什么"],[0,3,2,1]],
+
+["r","你获得了一种神秘能力，只能选择其中之一。",
+["让纷乱的情绪变得平静",
+"听见几公里外极细微的声音",
+"进入梦境，理解梦的主人",
+"在危险到来之前感知它的存在"],[-2,2,-1,1]],
+
+["d5","有人热情邀请你参加一个其实不太想去的聚会。",
+["答应，或许去了也不错",
+"直接但友善地说明自己不想去",
+"看看是不是重要的人，再决定",
+"找一个不让对方尴尬的理由婉拒"],[0,3,1,2]],
+
+["d2","在电影院里，电影结束后身边的陌生人突然哭了。",
+["想象是什么样的故事触动了对方",
+"注意到，但给对方留出私人空间",
+"如果情况合适，会递上一张纸巾",
+"主要还沉浸在自己的观影感受中"],[3,1,2,0]],
+
+["p1","和重要的人发生争执后，你更希望对方？",
+["先告诉我自己的真实感受",
+"直接说清问题和解决方案",
+"给我一点时间，之后再交流",
+"先表达在乎，再一起讨论问题"],[0,3,2,1]],
+
+["d3","你正在做一件需要专注的事，手机不断弹出消息。",
+["暂时关闭通知，完成后再回复",
+"一边回复一边继续做",
+"看看消息是否重要，再决定如何安排",
+"逐渐被消息带跑，忘了原本要做什么"],[3,1,2,0]],
+
+["d0","梦里有一座已经废弃的游乐园，你会被什么吸引？",
+["远处缓缓旋转的摩天轮",
+"售票亭里一张日期陌生的票根",
+"风里隐约传来的童谣和生锈的气味",
+"出口处亮着灯的小房间"],[1,2,3,0]],
+
+["r","停电的夜晚，几个人困在一座陌生建筑里。你更可能？",
+["寻找出口、光源和可以使用的工具",
+"确认大家的状态，让恐慌的人稳定下来",
+"观察环境中的异常，判断潜在危险",
+"组织大家交流信息，避免彼此猜疑"],[2,-2,1,-1]],
+
+["d1","你已经度过了相当疲惫的一周，终于迎来休息日。",
+["享受独处，给自己留出恢复的时间",
+"很想休息，但仍被没做完的事困扰",
+"做一点喜欢的事情，慢慢找回状态",
+"用一个小小的新计划重新开启生活"],[3,0,2,1]],
+
+["d4","你在一座陌生城市迷路了，手机也没电。",
+["找路人问路，然后按指示走",
+"把这当成一次没有攻略的探索",
+"先回到刚才记得的地标",
+"尝试结合路牌、建筑和行人的方向判断位置"],[1,3,0,2]],
+
+["p2","一个完全自由的周末，你更喜欢？",
+["睡到自然醒，想到什么就做什么",
+"提前安排想做的事，有条不紊地完成",
+"只确定一两件事，其他留给偶然",
+"临时买张车票，去一个没去过的地方"],[1,3,2,0]],
+
+["d5","大家都不赞成你的某个决定，但你确实很想尝试。",
+["听听理由，最后还是由自己决定",
+"再等等，看看大家的态度会不会改变",
+"如果没有充分反对理由，就继续尝试",
+"可能会放弃，不想因此与大家产生分歧"],[3,1,2,0]],
+
+["d1","你养的一盆植物似乎怎么照顾都不见好转。",
+["换个方向尝试，或者请教有经验的人",
+"让它顺其自然，暂时不再投入精力",
+"接受可能失败，但仍愿意再试一次",
+"有些挫败，可能不想再养植物了"],[3,1,2,0]],
+
+["r","如果能在幻想世界里经营一家店，你会选择？",
+["出售地图、装备与奇异工具的商店",
+"帮人修补遗失记忆的旧书店",
+"接收各种委托的冒险事务所",
+"允许任何疲惫的人停留的深夜旅馆"],[2,-2,1,-1]],
+
+["d2","朋友选了一条与你期待不同的人生道路。",
+["先了解这条路对对方意味着什么",
+"尊重选择，不必完全理解",
+"分享自己的看法，但不急着说服",
+"试着站在对方的位置，重新理解整件事"],[2,0,1,3]],
+
+["d3","突然收到一个令你十分激动的好消息。",
+["立刻分享给身边的人",
+"先确认细节，再决定下一步",
+"尽情高兴一阵子，之后恢复日常",
+"暂时什么都做不了，完全沉浸在喜悦中"],[1,3,2,0]],
+
+["p0","如果你有一间只有亲近的人才能进入的秘密房间，你会？",
+["希望对方每次进来之前都先敲门",
+"把备用钥匙交给对方，随时欢迎",
+"约定什么时候可以来，彼此都方便",
+"这间房间只属于自己，亲密不需要共享一切"],[2,0,1,3]],
+
+["d5","小组作业中，大家都默认你会接下额外的任务。",
+["只要能完成就先接下来",
+"说明自己的时间安排，重新分配",
+"接一部分，但提出需要其他人协助",
+"虽然有些为难，还是看看大家怎么安排"],[0,3,2,1]],
+
+["d0","某天回到童年住过的地方，你最可能记起什么？",
+["曾经在那里发生的一件重要的事",
+"空气的味道、楼道的回声和下午的光",
+"当时认识的人",
+"一些不起眼的家具、门牌和物品的位置"],[1,3,0,2]],
+
+["r","你可以收到一封来自未来的信，信里只能写一种信息。",
+["未来有哪些需要我提前防备的变化",
+"未来的我究竟过着怎样的生活、感受如何",
+"一份能够帮我做出重要选择的地图",
+"我和重要的人最终是否理解了彼此"],[2,-1,1,-2]],
+
+["d2","你发现一个平时很活跃的人今天格外沉默。",
+["先看看是否有其他线索，再判断要不要询问",
+"自然地找个机会关心一下",
+"尽量不打扰，也许对方只想独处",
+"想到对方可能有很多难以表达的感受"],[1,2,0,3]],
+
+["d3","面对一项完全没有头绪的任务，你会？",
+["先列出可执行的小步骤",
+"等待灵感出现再开始",
+"从最感兴趣的一部分着手",
+"先随便试一点，再整理思路"],[3,0,1,2]],
+
+["p1","收到一份不太符合自己喜好的礼物，你通常会？",
+["坦率交流自己的偏好，方便下次选择",
+"先表达感谢，之后找机会聊自己的喜好",
+"更在意对方挑礼物时的心意",
+"收下礼物，是否沟通取决于彼此的关系"],[3,1,0,2]],
+
+["d4","一扇门后是从未有人踏足过的世界，你会？",
+["先研究门的规则，做好准备再进去",
+"直接推开，未知本身就值得探索",
+"找一个可信赖的人同行",
+"不一定要进去，留在熟悉的地方也很好"],[2,3,1,0]],
+
+["d0","你正在听一首第一次听到的歌，什么最容易留在记忆中？",
+["旋律里的细小变化、和声与音色",
+"一句特别喜欢的歌词",
+"音乐带来的整体情绪与画面",
+"歌曲是不是好听、想不想再听"],[3,1,2,0]],
+
+["r","如果你是一支远征队的成员，你最想承担哪种职责？",
+["绘制地图，调查未知区域",
+"照看队员的精神状态，维持彼此的联结",
+"在危机时刻制定并执行行动方案",
+"理解不同成员的想法，协调团队内部的分歧"],[2,-2,1,-1]],
+
+["d1","你突然发现，自己过去坚持的一个目标已经不再适合自己。",
+["重新选择方向，不把过去的努力视为浪费",
+"有些不舍，慢慢给自己寻找新的目标",
+"暂时停下来，不急着得出答案",
+"会反复怀疑以前的努力是否有意义"],[3,2,1,0]],
+
+["d4","深夜的列车临时改变了终点站，而那个地方你从未听说过。",
+["研究路线，准备在适当的车站下车",
+"既然来了，就去看看那个地方",
+"先和其他乘客交流一下情况",
+"希望尽快回到原定路线"],[2,3,1,0]],
+
+["p2","与朋友一起旅行，哪种方式最令你舒适？",
+["每天有明确行程和时间安排",
+"大方向一致，具体安排可以变化",
+"遇到有趣的地方就停下来，不必赶路",
+"当天想去哪儿再决定，甚至可以临时改变目的地"],[3,2,1,0]],
+
+["d5","如果一面镜子能够显示别人对你的所有评价，你会？",
+["偶尔看看，把有价值的部分作为参考",
+"看一遍，然后决定自己想成为什么样的人",
+"不太想看，我更愿意按照自己的想法生活",
+"忍不住经常查看，想知道别人眼中的我"],[1,2,3,0]],
+
+["f","意识深处出现六条通道。你最想走向哪一条？",
+["群山、荒原与辽阔的雪地",
+"浮云之上的群岛与永不停息的风",
+"无人知晓尽头的幽蓝海域",
+"树木深处隐约闪烁的温暖灯光",
+"遍布奇异植物与透明晶体的秘密花园",
+"星辰倒悬、现实与神话交错的世界"],[0,1,2,3,4,5]],
+
+["h","旅途的最后，你捡到了一颗正在微弱发光的种子。你决定？",
+["带回去，看看它最终会长成什么",
+"把它交给真正需要它的人",
+"为它寻找一片适合生长的土地",
+"将它放回发现它的地方，允许奇迹保持未知"],[0,1,2,3]]
+
+];
+
+/* ==================================================
+   二、六维能力与关系维度
+================================================== */
+
+const DIM = [
+  "感知力",
+  "精神韧性",
+  "共鸣力",
+  "调控力",
+  "应变力",
+  "边界力"
+];
+
+const GRADES = ["B","A","S","SS"];
+
+const GR = [
+  "稳态级","高适应级","卓越级","超域级"
+];
+
+const STYLE = [
+  ["高频分享","保留独处空间"],
+  ["先交流感受","直接讨论问题"],
+  ["自由随性","稳定有序"]
+];
+
+const AX = [
+  "亲密距离","沟通方式","行动节奏"
+];
+
+const GOOD = [
+  "能够捕捉容易被忽略的细节与信号",
+  "拥有从变化与挫折中重新积累力量的倾向",
+  "擅长理解不同视角与细微的情感",
+  "善于整理思绪、安排注意力与保持节奏",
+  "乐于探索新的可能性并调整自己的方式",
+  "重视独立判断与属于自己的精神空间"
+];
+
+const REST = [
+  "当外界刺激太多时，减少信息输入，给感官一段安静的时间。",
+  "不必要求自己立刻恢复，允许停顿也是一种前进。",
+  "理解他人时也记得确认自己的感受，善意不需要以耗尽自己为代价。",
+  "有些事情不必被立即整理好，可以允许生活暂时保持不确定。",
+  "给自己保留一些熟悉的习惯，不需要每一次都迎向变化。",
+  "可以在信任中分享自己的需要，拥有边界和接受帮助并不矛盾。"
+];
+
+/* ==================================================
+   三、32种人格档案与精神图景
+
+   数据顺序：
+   编号、人格名称、六维原型、关系偏好、
+   精神图景、图景介绍、精神天赋、精神屏障、
+   人格解析
+================================================== */
+
+const P = [
+
+["S01","永夜君主",
+[85,90,45,95,65,90],[80,85,85],
+"永夜之城",
+"一座不落灯的黑色城邦，街道井然有序，所有钟表都由你掌管。",
+"静域统御","黑曜城墙",
+"你善于在复杂局面中建立秩序。你的坚定不仅是对自己的要求，也能成为他人可靠的支点。"],
+
+["S02","雪境独行者",
+[95,85,45,80,70,98],[95,65,55],
+"无人雪境",
+"群山环抱着一片冻结的湖泊，极光掠过永夜，无人催促你决定方向。",
+"绝对静域","冰川壁垒",
+"你珍惜独立判断与自由。你不必依靠喧嚣证明自己，安静本身就是一种力量。"],
+
+["S03","荒原守望者",
+[75,95,85,70,50,65],[40,35,75],
+"不灭篝火",
+"苍茫荒原中有一间木屋，炉火永远为归来的人保留。",
+"精神守望","环形火域",
+"你拥有持续而可靠的守护力。你在乎承诺，也懂得用行动让珍视的人安心。"],
+
+["S04","白昼裁决者",
+[65,85,55,95,65,85],[55,95,95],
+"白昼法庭",
+"透明穹顶下，阳光照亮每一条道路，一切选择都留下清晰的回声。",
+"秩序重构","日轮之盾",
+"你善于辨别重要的事情，敢于承担选择带来的责任。你的原则能够为混乱带来清晰。"],
+
+["S05","长夜观测者",
+[98,60,55,92,65,80],[85,80,80],
+"零点天文台",
+"古老的望远镜指向星海，纸上密布尚未被证实的美丽猜想。",
+"远域洞察","星轨结界",
+"你擅长发现细节之间隐秘的联系。别人眼中的偶然，可能是你理解世界的线索。"],
+
+["S06","苍穹逐风者",
+[80,70,45,55,98,85],[75,80,5],
+"无重力群岛",
+"岛屿漂浮在云层之间，每一阵风都可能通向新的世界。",
+"瞬息跃迁","流风之环",
+"你具有拥抱变化的勇气。你愿意迈出第一步，让未知从一种顾虑变成可能性。"],
+
+["S07","深海暴君",
+[90,85,60,65,95,70],[55,90,30],
+"黑潮王国",
+"深蓝海流穿过沉没的王座，风暴之下是辽阔的自由。",
+"潮汐震荡","深蓝力场",
+"你有敏锐的行动直觉与鲜明的生命力。在变化中，你往往能迅速找到属于自己的方向。"],
+
+["S08","无声猎手",
+[98,70,40,90,80,95],[90,70,65],
+"静谧密林",
+"林间没有脚步声，雾气覆盖小径，而每一片落叶都清晰可辨。",
+"感官聚焦","无声领域",
+"你擅长观察、等待与选择时机。你不轻易出手，却愿意为真正重要的事付出专注。"],
+
+["S09","秩序叛逃者",
+[60,85,45,35,95,98],[95,90,5],
+"无主公路",
+"道路穿过红色荒漠，没有指向终点的路牌，只有无边的地平线。",
+"规则逸脱","自由边界",
+"你擅长摆脱不适合自己的规则，并为人生寻找新的解释。你的自主性让你始终保有选择。"],
+
+["S10","镜面伪装者",
+[85,55,75,80,98,60],[55,65,25],
+"千镜迷宫",
+"无数镜面映照不同的天空，而你知道怎样找到出口。",
+"频率拟态","折光幕",
+"你能够理解复杂环境，并灵活切换自己的应对方式。适应并不意味着失去本心。"],
+
+["S11","温柔巨兽",
+[45,98,85,85,45,65],[35,25,85],
+"暖冬山谷",
+"积雪覆盖山谷，温泉旁生长着常绿森林，一切都可以慢慢来。",
+"恒定守护","山岳屏障",
+"你拥有令人安心的稳定感。你的温柔并不缺乏力量，而是一种愿意长期承担的坚定。"],
+
+["S12","暮色潜行者",
+[70,80,40,98,70,90],[90,85,95],
+"暮色神殿",
+"黄昏永不结束，古老石柱间流淌着缓慢而清澈的时间。",
+"静默凝结","暮光屏障",
+"你珍视耐心与分寸，擅长在复杂情境中保持沉着。你知道并非所有事情都需要立即回应。"],
+
+["S13","旷野旅人",
+[70,65,70,35,98,75],[65,30,5],
+"四季列车",
+"一列列车穿过不断变化的四季，每扇窗外都有不同的故事。",
+"无界漫游","旅风之幕",
+"你好奇而富有探索精神，能够从意料之外的经历中找到乐趣，并为生活保留开放的可能性。"],
+
+["S14","荆棘舞者",
+[95,60,65,75,85,98],[85,85,35],
+"玻璃蔷薇园",
+"锋利的玻璃花瓣折射星光，花园美丽而拥有自己的边界。",
+"精密切割","蔷薇荆棘",
+"你兼具感受力与锋芒。你有权决定如何表达自己，也能在坚持原则时保留美感与柔软。"],
+
+["S15","逆光之翼",
+[65,95,65,50,90,85],[65,90,25],
+"逆光峡谷",
+"巨大的风从峡谷穿过，太阳在远方升起，每一步都迎向光。",
+"逆境突围","羽刃之盾",
+"你愿意在困难中行动，并保护自己认同的价值。你的勇气来自选择，而不必来自无所畏惧。"],
+
+["S16","星陨执剑者",
+[85,95,60,85,95,80],[75,85,65],
+"星陨高塔",
+"高塔直抵天幕，陨落的星星化为阶梯，延伸至不可见的未来。",
+"星域开拓","群星阵列",
+"你拥有向更远处探索的意愿，也能为理想积累持续的行动力。你允许自己不断成长。"],
+
+["G01","深渊执灯者",
+[95,70,98,75,55,45],[30,15,70],
+"沉没图书馆",
+"深海中的书页从不被水浸湿，每本书都藏着一段未被说出的故事。",
+"深层共鸣","流动水幕",
+"你能够留意语言之外的感受，也愿意理解复杂与矛盾。你的洞察让许多细微的情绪拥有被看见的机会。"],
+
+["G02","梦境编织者",
+[90,50,90,40,85,55],[40,10,10],
+"失重梦境",
+"月亮垂落在水面，梦境中的门连接着无限想象。",
+"梦境重织","月光帷幕",
+"你擅长为日常事物赋予新的意义。你的想象与直觉让生活拥有远超表面的丰富层次。"],
+
+["G03","月下先知",
+[95,75,70,98,60,90],[90,80,80],
+"月轮观测站",
+"银色月光落在棋盘与星图上，所有谜题都等待你从容解开。",
+"逻辑疏导","月轮结界",
+"你能够在理解感受的同时保留清晰的判断。你善于帮助自己和他人从混乱中找到方向。"],
+
+["G04","灵魂解构者",
+[98,65,85,95,75,75],[30,95,65],
+"九重镜宫",
+"每一面镜子都映照不同的真相，而没有任何一面能够定义全部的你。",
+"精神解构","多重幻障",
+"你拥有探索复杂问题的耐心和穿透表象的能力。你愿意追问原因，并发现新的理解方式。"],
+
+["G05","春日缔造者",
+[60,85,98,75,55,55],[15,10,80],
+"永恒春日",
+"鲜花沿着温室生长，风中带着雨后泥土的气息，所有生命都有自己的季节。",
+"生息复苏","繁花结界",
+"你擅长创造温暖与信任的氛围。你能发现成长中的细小变化，并珍惜那些真实的善意。"],
+
+["G06","无声潮汐",
+[70,95,90,90,60,80],[85,30,75],
+"静默海岸",
+"潮汐按自己的节奏来去，没有巨浪，也没有需要赶赴的远方。",
+"潮汐抚平","潮声屏障",
+"你具有平静而持久的支持力。你尊重他人的节奏，也能够为自己留出足够的精神空间。"],
+
+["G07","时间收藏家",
+[95,70,80,85,35,75],[70,45,98],
+"旧日钟表馆",
+"数千只停在不同时间的钟表，收藏着无人注意的珍贵瞬间。",
+"记忆归档","时间回廊",
+"你擅长理解经历背后的意义，并从细节中建立连续的自我认知。你让许多普通时刻变得值得记住。"],
+
+["G08","星野拾荒者",
+[75,65,90,40,80,55],[35,15,15],
+"失落的星野",
+"夜色中的草地遍布散落的星光，每一点微光都是生活留下的礼物。",
+"微光复苏","星屑帷幕",
+"你能发现平凡日子中不易察觉的美好。你的感受力与创造力可以为自己和他人带来细微却真实的快乐。"],
+
+["G09","人间造梦师",
+[65,65,90,55,98,60],[25,20,5],
+"云端集市",
+"云上有一座热闹的小镇，贩卖笑声、奇遇和永远不会过期的好奇心。",
+"情绪幻彩","云絮护幕",
+"你擅长创造轻松的相处氛围，也愿意尝试不同的生活方式。你的灵动让许多事情不必那么沉重。"],
+
+["G10","冰原医者",
+[75,98,80,95,45,85],[70,70,95],
+"雪夜温室",
+"暴雪包围着温室，而玻璃房内始终有足够的温度供生命生长。",
+"稳态修复","凝霜结界",
+"你能够以沉着、持久的方式照顾重要的人和事。你的关怀不仅温柔，也具有清晰的边界与分寸。"],
+
+["G11","幻境操纵者",
+[90,60,85,80,98,65],[40,85,15],
+"深蓝迷城",
+"城市随潮水改变结构，每一条看似封闭的街道都存在新的出口。",
+"多维幻构","折叠领域",
+"你拥有灵活的思维与丰富的理解角度。面对复杂的人际关系，你往往能想出不同于常规的办法。"],
+
+["G12","自由摆渡人",
+[55,80,85,60,98,95],[95,25,5],
+"无岸之河",
+"小船漂流在河面，沿途的风景可以共享，却没有人必须停在同一站。",
+"精神摆渡","无岸水域",
+"你重视自由，也相信亲密关系可以拥有呼吸的空间。你愿意陪伴，却不必以束缚证明在乎。"],
+
+["G13","破碎修复师",
+[90,98,95,55,75,45],[25,15,55],
+"金缮花园",
+"碎裂的瓷器沿着金色纹路重新生长，裂缝也成为美丽的一部分。",
+"精神金缮","柔光织网",
+"你擅长在不完美中重新寻找意义。你能够接纳复杂经历，并相信改变可以从很小的地方发生。"],
+
+["G14","海底来信者",
+[85,75,98,50,45,60],[10,5,75],
+"鲸落邮局",
+"远方的鲸歌穿过海洋，无数封信件都被妥善收藏。",
+"远频共鸣","鲸歌回响",
+"你珍惜真实的情感交流，也有理解深层联结的愿望。你的认真使关系拥有沉淀与回响。"],
+
+["G15","永昼祈愿者",
+[75,98,95,85,70,80],[55,30,65],
+"永昼圣林",
+"日光从古老树冠间落下，森林容许每一种生命以自己的方式存在。",
+"精神澄明","圣林领域",
+"你善于在关怀与独立之间寻找平衡，也拥有接纳不同可能性的胸怀。你的坚定可以十分温柔。"],
+
+["G16","秩序重构者",
+[60,80,85,98,55,98],[90,95,98],
+"白金回廊",
+"白色建筑沿着精确的几何图案延伸，每一扇门都拥有清晰的界限。",
+"认知重构","白金屏障",
+"你擅长整理复杂的感受与关系，让边界变得清晰。你的理性并不排斥温柔，而是为信任创造空间。"]
+
+];
+
+/* ==================================================
+   四、精神体图鉴
+   6个族系 × 10种基础精神体
+================================================== */
+
+const F = [
+  "陆生系","飞羽系","深海系",
+  "森灵系","异生系","幻生系"
+];
+
+const AN = [
+
+[
+["雪豹",0,5,"敏锐而独立，擅长安静地观察世界"],
+["黑豹",3,5,"沉静而坚定，有着不动声色的力量"],
+["灰狼",1,2,"忠于自己的联结，重视长期的信任"],
+["白狮",1,3,"意志坚定，拥有建立秩序的勇气"],
+["赤狐",4,0,"机敏灵活，善于发现隐藏的可能性"],
+["猞猁",0,3,"观察细致，能够耐心等待合适的时机"],
+["鬃狼",5,4,"自由而独特，拥有自己的生活节奏"],
+["棕熊",1,5,"厚重安稳，懂得守护与休养"],
+["薮猫",4,5,"充满探索欲，不喜欢被轻易定义"],
+["孟加拉虎",5,3,"果敢且清醒，珍视属于自己的领域"]
+],
+
+[
+["渡鸦",0,4,"好奇而聪慧，擅长连接看似无关的线索"],
+["雪鸮",3,0,"沉静敏锐，能够在复杂局面中保持清晰"],
+["游隼",4,0,"拥有迅速改变方向的行动直觉"],
+["白孔雀",5,3,"自持而优雅，清楚自己的界限"],
+["红隼",4,5,"轻盈敏捷，向往不受拘束的空间"],
+["丹顶鹤",2,1,"温和而长久，珍视稳定的精神联结"],
+["鲸头鹳",3,5,"拥有独特的节奏与不被打扰的从容"],
+["极乐鸟",2,4,"丰富灵动，乐于表达独特的生命色彩"],
+["蛇鹫",1,4,"坚韧果断，敢于面对意外变化"],
+["仓鸮",0,2,"善于捕捉沉默中的微弱信号"]
+],
+
+[
+["虎鲸",4,3,"机敏而有策略，能够迅速响应变化"],
+["蓝鲸",1,3,"辽阔沉静，拥有持续的内在力量"],
+["座头鲸",2,1,"珍惜深远而稳定的情感回响"],
+["白鲸",2,4,"亲和灵活，擅长创造轻松的联结"],
+["蝠鲼",3,2,"平静自在，能够在共鸣中保留分寸"],
+["狮鬃水母",2,0,"感知细腻，拥有柔软而复杂的精神触角"],
+["章鱼",4,0,"思维多变，善于找到不同的解决路径"],
+["鹦鹉螺",3,5,"懂得收藏经历，并保留安全的私人空间"],
+["海天使",0,2,"轻盈细腻，能够发现不易察觉的美好"],
+["海兔",5,4,"温和而独特，拥有自在适应世界的方式"]
+],
+
+[
+["耳廓狐",0,4,"敏锐活泼，善于捕捉生活中的新鲜感"],
+["白鼬",5,3,"清醒克制，知道如何保护自己的空间"],
+["雪兔",0,5,"细腻谨慎，珍视安全感与自主选择"],
+["赤鹿",2,1,"温柔坚定，拥有长久的陪伴力"],
+["小熊猫",5,2,"保有自己的小世界，也懂得珍惜亲密"],
+["蜜袋鼯",2,4,"富有好奇心，喜欢在信任中探索"],
+["水獭",4,2,"灵动自在，能够为日常带来快乐"],
+["龙猫",3,1,"安静平和，懂得以自己的节奏恢复"],
+["松貂",4,5,"灵巧独立，乐于寻找不同的道路"],
+["鼠兔",1,0,"细心坚韧，擅长为未来积累小小的准备"]
+],
+
+[
+["兰花螳螂",0,3,"兼具美感与精确的观察力"],
+["月神蛾",0,2,"感受力丰富，对梦境和微妙情绪保持好奇"],
+["蓝闪蝶",4,1,"善于在变化中重新发现自己的力量"],
+["玻璃翼蝶",2,5,"通透而独立，珍惜真诚与分寸"],
+["白化蟒",3,5,"冷静自持，懂得等待与保护边界"],
+["黑曼巴",4,3,"反应敏捷，擅长迅速抓住关键"],
+["变色龙",4,0,"灵活适应，却仍保留独特的内在色彩"],
+["美西螈",1,3,"拥有不断复原、重新开始的象征意义"],
+["蝎子",5,1,"意志坚定，清楚自己的防御范围"],
+["萤火虫",2,4,"善于在平凡世界中创造细小而温暖的光"]
+],
+
+[
+["九尾狐",0,4,"聪慧而多面，拥有探索不同可能性的天赋"],
+["白泽",2,3,"通透而清醒，擅长理解复杂的世界"],
+["麒麟",2,1,"温和而有原则，珍视长久的善意"],
+["凤凰",1,4,"象征变化后的新生与持续的希望"],
+["应龙",1,3,"兼具意志与秩序，能够稳步开拓新的领域"],
+["独角兽",5,2,"忠于内在的纯粹，也珍惜真诚的联结"],
+["狮鹫",5,1,"勇敢而独立，珍视自由与守护"],
+["梦魇马",4,5,"不受常规拘束，愿意奔向未知"],
+["冰霜巨龙",3,5,"自持沉静，拥有辽阔的精神领地"],
+["利维坦",0,1,"精神世界深邃辽阔，蕴藏持续的感知与韧性"]
+]
+
+];
+
+/* 12种隐藏精神体 */
+
+const H = [
+  ["无面鹿","白化雪豹"],
+  ["衔星渡鸦","月蚀之鸮"],
+  ["幽灵鲸","星海水母"],
+  ["梦境白鼬","灯笼狐"],
+  ["双生蝴蝶","琉璃蛾"],
+  ["衔星之蛇","无昼凤凰"]
+];
+
+const H_DESC = {
+  "无面鹿":"象征不被外界评价定义的自我，以及对未知保持的温柔敬意。",
+  "白化雪豹":"象征独立、稀有的感知方式，以及对精神自由的珍视。",
+  "衔星渡鸦":"象征从碎片中发现意义，并将遥远的想象带回现实。",
+  "月蚀之鸮":"象征在光明与阴影之间保持清醒，理解世界的复杂。",
+  "幽灵鲸":"象征深远的精神回响，以及不依赖喧嚣的情感联结。",
+  "星海水母":"象征细腻的感知网络和无法被简单归类的精神色彩。",
+  "梦境白鼬":"象征清醒与想象共存，在柔软的世界中保护自己的边界。",
+  "灯笼狐":"象征机敏、好奇，以及为迷途中的自己保留一盏灯。",
+  "双生蝴蝶":"象征不同精神倾向之间的共存与变化。",
+  "琉璃蛾":"象征敏锐而通透的内在世界，不需要掩饰自己的独特。",
+  "衔星之蛇":"象征智慧、更新与对未知世界的持续探索。",
+  "无昼凤凰":"象征不依赖外界光芒的生命力，以及在变化中重新出发的勇气。"
+};
+
+/* ==================================================
+   五、计分引擎
+================================================== */
+
+const mean = a =>
+  a.reduce((sum,x)=>sum+x,0)/a.length;
+
+const clamp = (v,min,max) =>
+  Math.max(min,Math.min(max,v));
+
+function evaluate(a){
+
+  if(a.length!==Q.length ||
+    a.some((v,i)=>!Number.isInteger(v) ||
+    v<0 || v>=Q[i][2].length)){
+    throw new Error("存在未完成的答题记录。");
+  }
+
+  // 六维精神能力：25—100分
+
+  const d = Array.from({length:6},(_,i)=>{
+
+    const scores = Q.map((q,j)=>
+      q[0]==="d"+i ? q[3][a[j]] : null
+    ).filter(x=>x!==null);
+
+    return Math.round(25+25*mean(scores));
+
+  });
+
+  // 正值偏哨兵，负值偏向导
+
+  const r = Q.reduce((sum,q,j)=>
+    sum+(q[0]==="r"?q[3][a[j]]:0),0);
+
+  const role = r===0
+    ? (Q[1][3][a[1]]>0?"S":"G")
+    : r>0?"S":"G";
+
+  // 三项关系偏好
+
+  const p = Array.from({length:3},(_,i)=>{
+
+    const scores = Q.map((q,j)=>
+      q[0]==="p"+i?q[3][a[j]]:null
+    ).filter(x=>x!==null);
+
+    return Math.round(100*mean(scores)/3);
+
+  });
+
+  // 等级根据六维综合指数独立判定
+
+  const m = mean(d);
+
+  const rank =
+    m>=84?3:
+    m>=70?2:
+    m>=54?1:0;
+
+  // 人格原型匹配：能力结构与关系倾向
+
+  function distance(t){
+
+    const dm = mean(t[2]);
+
+    const abilityDistance = mean(
+      d.map((x,i)=>
+        Math.pow(x-m-(t[2][i]-dm),2)
+      )
+    );
+
+    const relationDistance = mean(
+      p.map((x,i)=>Math.pow(x-t[3][i],2))
+    );
+
+    return abilityDistance+.18*relationDistance;
+
+  }
+
+  const type = P.filter(t=>t[0][0]===role)
+    .sort((x,y)=>distance(x)-distance(y))[0];
+
+  // 精神体筛选
+
+  const family = a[36];
+
+  const animalScore = x =>
+    .67*d[x[1]]+.33*d[x[2]];
+
+  const sortedAnimals = AN[family].slice()
+    .sort((x,y)=>animalScore(y)-animalScore(x));
+
+  const bestAnimalScore = animalScore(sortedAnimals[0]);
+
+  const tiedAnimals = sortedAnimals.filter(x=>
+    Math.abs(animalScore(x)-bestAnimalScore)<0.000001
+  );
+
+  // 完全同分时使用答题记录作确定性区分，
+  // 保证同一份答卷始终生成相同结果。
+
+  let seed=0;
+
+  a.forEach((v,i)=>{
+    seed=(seed*31+v+i+1)>>>0;
+  });
+
+  const animal =
+    tiedAnimals[seed%tiedAnimals.length];
+
+  // 能力排名
+
+  const top = d.map((v,i)=>i)
+    .sort((x,y)=>d[y]-d[x]);
+
+  // 特殊精神体判定
+
+  const rare =
+    Math.abs(r)<=2 &&
+    a[37]===3 &&
+    Math.max(...d)>=88;
+
+  const spirit = rare
+    ? H[family][top[0]%2]
+    : animal[0];
+
+  // 匹配另一身份的16种人格
+
+  const match = P.filter(t=>t[0][0]!==role)
+    .map(t=>{
+
+      const gaps = p.map((x,i)=>
+        Math.abs(x-t[3][i])
+      );
+
+      const support = t[2][top[5]];
+
+      const value = clamp(
+        Math.round(
+          100
+          -.30*gaps[0]
+          -.25*gaps[1]
+          -.22*gaps[2]
+          -.23*(100-support)
+        ),1,99
+      );
+
+      const order = [0,1,2].sort(
+        (i,j)=>gaps[i]-gaps[j]
+      );
+
+      return {t,value,order,gaps};
+
+    }).sort((x,y)=>y.value-x.value);
+
+  return {
+    d,r,p,role,m,rank,type,family,
+    animal,spirit,rare,top,match
+  };
+
+}
+
+/* ==================================================
+   六、页面状态与答题交互
+================================================== */
+
+let subject = "";
+let answers = Array(Q.length).fill(-1);
+let page = 0;
+let routeGroup = null;
+let finalResult = null;
+
+const $ = id => document.getElementById(id);
+
+const CHAPTERS = [
+  "第一章 · 人间信号",
+  "第二章 · 意识回声",
+  "第三章 · 未知旅途",
+  "第四章 · 灵魂边界",
+  "第五章 · 潜意识之门",
+  "第六章 · 星火与归途",
+  "终章 · 精神觉醒"
+];
+
+function escapeHTML(value){
+
+  return String(value).replace(
+    /[&<>"']/g,
+    c=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[c]
+  );
+
+}
+
+function showScreen(id){
+
+  ["login","quiz","result"].forEach(name=>{
+    $(name).classList.toggle("hidden",name!==id);
+  });
+
+  window.scrollTo(0,0);
+
+}
+
+$("loginForm").addEventListener("submit",event=>{
+
+  event.preventDefault();
+
+  const name=$("subjectName").value.trim();
+
+  if(!name){
+    $("subjectName").focus();
+    return;
+  }
+
+  subject=name;
+  page=0;
+  answers=Array(Q.length).fill(-1);
+  finalResult=null;
+
+  $("welcomeText").textContent=
+    "受测者："+subject;
+
+  showScreen("quiz");
+  renderQuestion();
+
+});
+
+function renderQuestion(){
+
+  const current=Q[page];
+
+  $("chapter").textContent=
+    CHAPTERS[Math.floor(page/6)];
+
+  $("questionNumber").textContent=
+    String(page+1).padStart(2,"0")+" / "+Q.length;
+
+  $("progressFill").style.width=
+    ((page+1)/Q.length*100)+"%";
+
+  $("questionTitle").textContent=current[1];
+
+  const options=$("options");
+
+  options.innerHTML="";
+
+  function choice(label, text, selected, handler){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="option"+(selected?" selected":"");
+    button.setAttribute("aria-pressed",String(selected));
+    button.innerHTML='<span class="option-letter">'+label+'</span><span class="option-text">'+escapeHTML(text)+'</span>'+
+      (selected?'<span class="check" aria-hidden="true">✓</span>':"");
+    button.addEventListener("click", handler);
+    options.appendChild(button);
+  }
+
+  function record(index){
+    answers[page]=index;
+    renderQuestion();
+    options.querySelector(".selected")?.focus({preventScroll:true});
+  }
+
+  if(current[0]==="f"){
+    const routes=current[2];
+    const groups=[[0],[1],[2,3],[4,5]];
+    const titles=[routes[0],routes[1],"海域与森林之间的通道","奇异花园与神话之间的通道"];
+    if(routeGroup===null){
+      groups.forEach((ids,index)=>{
+        const selected=ids.includes(answers[page]);
+        const title=ids.length===1?titles[index]:
+          (selected?routes[answers[page]]:titles[index])+" · 展开";
+        choice("ABCD"[index],title,selected,()=>{
+          if(ids.length===1){record(ids[0]);return;}
+          routeGroup=index;
+          renderQuestion();
+          options.querySelector("button").focus({preventScroll:true});
+        });
+      });
+    }else{
+      groups[routeGroup].forEach((id,i)=>{
+        choice("AB"[i],routes[id],answers[page]===id,()=>{
+          routeGroup=null;
+          record(id);
+        });
+      });
+      const back=document.createElement("button");
+      back.type="button";
+      back.className="route-back";
+      back.textContent="返回四个入口";
+      back.onclick=()=>{const index=routeGroup;routeGroup=null;renderQuestion();options.children[index].focus();};
+      options.appendChild(back);
+    }
+  }else{
+    current[2].forEach((text,i)=>choice("ABCD"[i],text,answers[page]===i,()=>record(i)));
+  }
+
+  $("prevBtn").disabled=page===0;
+
+  $("nextBtn").disabled=answers[page]<0 || routeGroup!==null;
+
+  $("nextBtn").textContent=
+    page===Q.length-1
+      ?"查看精神档案"
+      :"下一题";
+
+  $("answeredText").textContent=
+    "已记录 "+
+    answers.filter(x=>x>=0).length+
+    " / "+Q.length+
+    " 项精神信号 · 答案无对错之分";
+
+}
+
+$("prevBtn").addEventListener("click",()=>{
+
+  if(page>0){
+    routeGroup=null;
+    page--;
+    renderQuestion();
+    scrollQuestion();
+  }
+
+});
+
+$("nextBtn").addEventListener("click",()=>{
+
+  if(answers[page]<0)return;
+
+  if(page<Q.length-1){
+
+    page++;
+    renderQuestion();
+    scrollQuestion();
+
+  }else{
+
+    const incomplete=answers.findIndex(x=>x<0);
+
+    if(incomplete!==-1){
+
+      page=incomplete;
+      renderQuestion();
+      scrollQuestion();
+      return;
+
+    }
+
+    finalResult=evaluate(answers);
+
+    renderResult(finalResult);
+    showScreen("result");
+
+  }
+
+});
+
+function scrollQuestion(){
+
+  window.scrollTo({top:0,behavior:"instant"});
+  $("questionTitle").focus({preventScroll:true});
+
+}
+
+/* ==================================================
+   七、SVG六维雷达图
+   无需Chart.js或任何在线资源
+================================================== */
+
+function radarSVG(values,color){
+
+  const cx=180,cy=145,radius=99;
+
+  const point=(i,r)=>{
+    const angle=i*Math.PI/3;
+    return [
+      cx+r*Math.sin(angle),
+      cy-r*Math.cos(angle)
+    ];
+  };
+
+  const polygon=scale=>
+    DIM.map((_,i)=>
+      point(i,radius*scale).join(",")
+    ).join(" ");
+
+  let content="";
+
+  [0.2,0.4,0.6,0.8,1].forEach(r=>{
+
+    content+=`
+      <polygon
+        points="${polygon(r)}"
+        fill="none"
+        stroke="${color}"
+        stroke-opacity=".25"/>
+    `;
+
+  });
+
+  DIM.forEach((label,i)=>{
+
+    const [x,y]=point(i,radius);
+    const angle=i*Math.PI/3;
+
+    const lx=cx+143*Math.sin(angle);
+    const ly=cy-124*Math.cos(angle);
+
+    content+=`
+      <line x1="${cx}" y1="${cy}"
+        x2="${x}" y2="${y}"
+        stroke="${color}" stroke-opacity=".3"/>
+
+      <text x="${lx}" y="${ly+2}"
+        font-size="12"
+        text-anchor="middle"
+        fill="#d4dfef">${label}</text>
+
+      <text x="${lx}" y="${ly+20}"
+        font-size="14"
+        text-anchor="middle"
+        fill="${color}">${values[i]}</text>
+    `;
+
+  });
+
+  const dataPoints=values.map(
+    (v,i)=>point(i,radius*v/100).join(",")
+  ).join(" ");
+
+  content+=`
+    <polygon points="${dataPoints}"
+      fill="${color}"
+      fill-opacity=".25"
+      stroke="${color}"
+      stroke-width="2"/>
+  `;
+
+  values.forEach((v,i)=>{
+
+    const [x,y]=point(i,radius*v/100);
+
+    content+=`
+      <circle cx="${x}" cy="${y}" r="3.5"
+        fill="#f0f5ff"/>
+    `;
+
+  });
+
+  return `
+    <svg class="radar-chart"
+      viewBox="0 0 360 306"
+      role="img"
+      aria-label="${DIM.map((x,i)=>
+        x+values[i]+"分").join("，")}">
+      ${content}
+    </svg>
+  `;
+
+}
+
+/* ==================================================
+   八、匹配原因生成
+================================================== */
+
+function side(k,v){
+
+  return STYLE[k][v>=50?1:0];
+
+}
+
+function preferenceName(k,v){
+
+  return v>=65?STYLE[k][1]:
+    v<=35?STYLE[k][0]:"平衡型";
+
+}
+
+function matchReason(r,m,low){
+
+  const closest=m.order[0];
+  const farthest=m.order[2];
+
+  if(!low){
+
+    const common =
+      side(closest,r.p[closest])===
+      side(closest,m.t[3][closest]);
+
+    let text;
+
+    if(common){
+
+      text=
+        "你们在"+AX[closest]+
+        "方面的偏好相对接近，都倾向于"+
+        side(closest,r.p[closest])+"。";
+
+    }else{
+
+      text=
+        "你们在"+AX[closest]+
+        "方面的差异相对较小，能够通过交流找到共同的相处节奏。";
+
+    }
+
+    text+=m.t[2][r.top[5]]>=70
+      ?"对方在"+DIM[r.top[5]]+
+        "方面的能力特征，也为彼此的合作提供了互补的可能。"
+      :"双方可以发挥各自的优势，通过明确的沟通建立适合彼此的精神联结。";
+
+    return text;
+
+  }
+
+  if(m.gaps[farthest]>=25){
+
+    const yourSide=side(farthest,r.p[farthest]);
+    const theirSide=side(farthest,m.t[3][farthest]);
+
+    if(yourSide!==theirSide){
+
+      return "你们在"+AX[farthest]+
+        "方面的偏好存在较大差异。你相对倾向于"+
+        yourSide+"，而对方更倾向于"+theirSide+
+        "。双方可能需要更明确地表达期待，并尊重彼此的节奏。";
+
+    }
+
+    return "你们在"+AX[farthest]+
+      "方面的偏好程度存在一定差异。虽然有相近的方向，但双方对实际相处方式的期待可能不同，需要主动沟通。";
+
+  }
+
+  return "你们的关系偏好没有明显冲突，但综合互补程度相对较低。可以通过主动交流彼此的需求，建立适合双方的相处模式。";
+
+}
+
+function matchHTML(r,m,index){
+
+  const low=index===2;
+
+  const label=index===0
+    ?"最高契合"
+    :index===1
+      ?"次高契合"
+      :"磨合挑战";
+
+  return `
+    <div class="match-card ${low?"low":""}">
+
+      <div class="match-top">
+
+        <div>
+          <div class="info-label">
+            ${label} · ${m.t[0]} ·
+            ${r.role==="S"?"向导":"哨兵"}
+          </div>
+
+          <h3 style="margin:5px 0">
+            ${m.t[1]}
+          </h3>
+        </div>
+
+        <div class="match-percent">
+          ${m.value}%
+        </div>
+
+      </div>
+
+      <div class="match-bar">
+        <div class="match-bar-inner"
+          style="width:${m.value}%"></div>
+      </div>
+
+      <p class="small" style="margin-bottom:0">
+        ${matchReason(r,m,low)}
+      </p>
+
+    </div>
+  `;
+
+}
+
+/* ==================================================
+   九、完整结果页
+================================================== */
+
+function renderResult(r){
+
+  const roleName=r.role==="S"?"哨兵":"向导";
+
+  const grade=GRADES[r.rank];
+
+  const color=r.role==="S"
+    ?"#b1d4e5"
+    :"#bddfe4";
+
+  const safeName=escapeHTML(subject);
+
+  const gradeText=[
+    "你的精神能力拥有独特的稳定节奏。你不必依靠强烈的精神波动来证明自己的力量，细微而持续的积累同样珍贵。",
+    "你的精神结构具有鲜明的优势与发展空间。你能够在适合自己的领域中逐渐建立稳定而持久的力量。",
+    "你的精神能力呈现出较为丰富的优势结构。你可以发挥这些特质，同时为自己保留休息与探索的空间。",
+    "你的精神档案呈现出较高的综合能力指数。愿你善用自己的天赋，也记得强大的精神力并不意味着必须独自承担一切。"
+  ][r.rank];
+
+  const roleText=r.role==="S"
+    ?"在幻想世界的精神觉醒中，你更倾向于主动观察外部环境、探索问题以及采取行动。你具有哨兵式的精神运作倾向，但这并不意味着你必须时刻坚强。"
+    :"在幻想世界的精神觉醒中，你更倾向于理解内在状态、建立精神联结以及协调不同的感受。你具有向导式的精神运作倾向，但你的价值并不取决于照顾了多少人。";
+
+  const spiritText=r.rare
+    ?H_DESC[r.spirit]+
+      "你的精神体出现了少见的幻想变体。它不代表更高的能力等级，而是一种不同的精神表达。"
+    :"它在精神图鉴中的象征是："+r.animal[3]+
+      "。你的精神能力结构与对精神世界的直觉选择，共同唤醒了它。";
+
+  const identityNote=Math.abs(r.r)<=2
+    ?`<p class="small" style="color:var(--accent)">
+      特殊记录：你的两种觉醒倾向十分接近。
+      塔台根据整体选择完成了身份归档，
+      你仍保有鲜明的双向精神特质。
+      </p>`
+    :"";
+
+  const matchItems=[
+    r.match[0],
+    r.match[1],
+    r.match[r.match.length-1]
+  ];
+
+  $("result").style.setProperty("--accent",color);
+
+  $("result").innerHTML=`
+
+    <div class="system-header mono">
+      <span>CENTRAL TOWER / ARCHIVE</span>
+      <span class="online">COMPLETE</span>
+    </div>
+
+    <div class="result-header">
+
+      <div class="grade-symbol">
+        <div class="grade">${grade}</div>
+      </div>
+
+      <div class="result-caption">
+        精神觉醒鉴定中心 · 档案 ${r.type[0]}
+      </div>
+
+      <div class="subject">
+        受测者 / ${safeName}
+      </div>
+
+      <div class="result-identity">
+        ${grade}级${roleName}
+      </div>
+
+      <div class="result-name">
+        ${r.type[1]}
+      </div>
+
+      <div class="result-caption">
+        ${GR[r.rank]} ·
+        ${r.role==="S"?"SENTINEL":"GUIDE"}
+      </div>
+
+      ${r.rare
+        ?'<div class="rare-label">✦ 特殊精神体已觉醒</div>'
+        :""
+      }
+
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <div class="info-icon">✧</div>
+        <div class="info-label">你的精神体 / SPIRIT</div>
+        <div class="info-value">${r.spirit}</div>
+        <div class="muted small">
+          ${F[r.family]} ·
+          ${r.rare?"特殊变体":"常规觉醒"}
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">◈</div>
+        <div class="info-label">精神图景 / LANDSCAPE</div>
+        <div class="info-value">${r.type[4]}</div>
+        <div class="muted small">意识深处的世界</div>
+      </div>
+
+    </div>
+
+    <p class="muted" style="font-style:italic">
+      ${r.type[5]}
+    </p>
+
+    <section class="section">
+
+      <h2 class="section-heading">
+        01 / 精神能力六维鉴定
+      </h2>
+
+      ${radarSVG(r.d,color)}
+
+      <div class="info-grid">
+
+        <div class="info-card">
+          <div class="info-label">核心精神优势</div>
+          <div class="info-value">
+            ${DIM[r.top[0]]}
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">精神综合指数</div>
+          <div class="info-value">
+            ${Math.round(r.m)} / 100
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">专属精神天赋</div>
+          <div class="info-value">${r.type[6]}</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">精神屏障</div>
+          <div class="info-value">${r.type[7]}</div>
+        </div>
+
+      </div>
+
+      <p>
+        你${GOOD[r.top[0]]}，同时，你也
+        ${GOOD[r.top[1]]}。
+        这些特质构成了你独特的精神能力结构。
+      </p>
+
+      <p class="muted small">
+        ${gradeText}
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <h2 class="section-heading">
+        02 / 深度人格鉴定
+      </h2>
+
+      <p>
+        ${safeName}，中央塔台已完成你的精神档案分析。
+      </p>
+
+      <p>${r.type[8]}</p>
+
+      <p>${roleText}</p>
+
+      ${identityNote}
+
+      <h3 class="sub-heading">
+        为什么你的精神体是${r.spirit}？
+      </h3>
+
+      <p>${spiritText}</p>
+
+      <h3 class="sub-heading">
+        进入你的精神图景：${r.type[4]}
+      </h3>
+
+      <p>
+        ${r.type[5]}
+        这里没有必须完成的任务，
+        也没有需要取悦的人。
+        当你需要片刻安宁时，
+        可以想象自己回到这里，
+        按照自己的节奏重新出发。
+      </p>
+
+      <h3 class="sub-heading">
+        精神过载与恢复指南
+      </h3>
+
+      <p>
+        ${REST[r.top[0]]}
+        在${DIM[r.top[5]]}相关的情境中，
+        你也可以给自己多留一些尝试和调整的空间。
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <h2 class="section-heading">
+        03 / 精神契合鉴定
+      </h2>
+
+      <div class="muted small">
+        跨身份匹配 ·
+        ${r.role==="S"?"向导类型库":"哨兵类型库"}
+      </div>
+
+      ${matchItems.map((m,i)=>
+        matchHTML(r,m,i)).join("")}
+
+      <p class="notice">
+        契合度为本测试的娱乐性类型模型评分，
+        不代表现实关系的成功概率。
+        高匹配不等于命中注定，
+        低匹配也不意味着不适合相爱或成为朋友。
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <h2 class="section-heading">
+        04 / 你的精神关系偏好
+      </h2>
+
+      ${r.p.map((v,i)=>`
+
+        <div class="preference">
+
+          <div class="preference-top">
+            <strong>${AX[i]}</strong>
+            <span>${preferenceName(i,v)}</span>
+          </div>
+
+          <div class="preference-track">
+            <div class="preference-dot"
+              style="left:${v}%">
+            </div>
+          </div>
+
+          <div class="preference-bottom">
+            <span>${STYLE[i][0]}</span>
+            <span>${STYLE[i][1]}</span>
+          </div>
+
+        </div>
+
+      `).join("")}
+
+    </section>
+
+    <section class="section">
+
+      <div class="letter">
+
+        <div style="font-size:28px;color:var(--accent)">
+          ✉
+        </div>
+
+        <h2 class="section-heading"
+          style="color:var(--accent)">
+          05 / 来自${r.spirit}的一封信
+        </h2>
+
+        <p>亲爱的${safeName}：</p>
+
+        <p>
+          从今天起，我会在${r.type[4]}等你。
+          你不需要每一次都做出正确的选择，
+          也不必时时刻刻保持最好的状态。
+        </p>
+
+        <p>
+          我喜欢你身上那份独特的${DIM[r.top[0]]}，
+          也喜欢你尚未探索完毕的那些可能性。
+          即使有一天，你对自己的方向产生了怀疑，
+          我们也可以停下来，一起看看沿途的风景。
+        </p>
+
+        <p>
+          无论世界如何评价你，
+          我都愿意陪伴真实的你。
+        </p>
+
+        <div class="signature">
+          —— 你的精神体，${r.spirit}
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="center" style="margin:35px 0">
+
+      <div class="result-caption">
+        中央塔台 · 最终鉴定寄语
+      </div>
+
+      <div class="quote">
+        你的价值，从来不由等级定义。
+      </div>
+
+      <p class="muted small">
+        愿你拥有属于自己的精神领地，<br>
+        也拥有自由选择与谁同行的勇气。
+      </p>
+
+      <div class="footer">
+        PSYCHE · AWAKENING COMPLETE
+      </div>
+
+    </div>
+
+    <button id="copyBtn"
+      class="btn btn-primary full">
+      复制我的精神身份证
+    </button>
+
+    <div class="navigation">
+
+      <button id="reviewBtn"
+        class="btn btn-secondary">
+        回顾并修改答案
+      </button>
+
+      <button id="restartBtn"
+        class="btn btn-secondary">
+        重新觉醒
+      </button>
+
+    </div>
+
+    <p class="notice center" style="margin-top:26px">
+      本测试为虚构世界观下的娱乐性人格探索，
+      并非专业心理测评。
+    </p>
+
+  `;
+
+  $("copyBtn").addEventListener("click",copyResult);
+
+  $("reviewBtn").addEventListener("click",()=>{
+
+    page=0;
+    showScreen("quiz");
+    renderQuestion();
+
+  });
+
+  $("restartBtn").addEventListener("click",()=>{
+
+    if(!window.confirm("确定开始新的精神觉醒鉴定吗？")){
+      return;
+    }
+
+    answers=Array(Q.length).fill(-1);
+    page=0;
+    subject="";
+    finalResult=null;
+
+    $("subjectName").value="";
+    $("result").innerHTML="";
+
+    showScreen("login");
+
+  });
+
+}
+
+/* ==================================================
+   十、复制结果与提示
+   兼容本地 file:// 打开方式
+================================================== */
+
+let toastTimer=null;
+
+function toast(message){
+
+  $("toast").textContent=message;
+
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    $("toast").classList.add("hidden");
+  },2200);
+
+}
+
+async function copyResult(){
+
+  if(!finalResult)return;
+
+  const r=finalResult;
+
+  const roleName=r.role==="S"?"哨兵":"向导";
+
+  const text=[
+    "《精神图鉴 PSYCHE》",
+    "中央塔台 · 精神觉醒档案",
+    "",
+    "受测者："+subject,
+    "觉醒身份："+GRADES[r.rank]+"级"+roleName,
+    "人格代号："+r.type[1],
+    "精神体："+r.spirit,
+    "精神图景："+r.type[4],
+    "精神天赋："+r.type[6],
+    "精神屏障："+r.type[7],
+    "",
+    DIM.map((n,i)=>n+"："+r.d[i]).join("\n"),
+    "",
+    "最高契合："+r.match[0].t[1]+
+      " "+r.match[0].value+"%",
+    "次高契合："+r.match[1].t[1]+
+      " "+r.match[1].value+"%",
+    "磨合挑战："+r.match[r.match.length-1].t[1]+
+      " "+r.match[r.match.length-1].value+"%",
+    "",
+    "你的价值，从来不由等级定义。",
+    "—— 中央塔台精神评测系统"
+  ].join("\n");
+
+  try{
+
+    if(navigator.clipboard &&
+      typeof navigator.clipboard.writeText==="function"){
+
+      await navigator.clipboard.writeText(text);
+
+      toast("精神档案已复制");
+
+      return;
+
+    }
+
+  }catch(error){
+    // 剪贴板权限受限时使用本地兼容方案
+  }
+
+  const textarea=document.createElement("textarea");
+
+  textarea.value=text;
+  textarea.setAttribute("readonly","");
+  textarea.style.position="fixed";
+  textarea.style.left="-9999px";
+
+  document.body.appendChild(textarea);
+
+  textarea.select();
+  textarea.setSelectionRange(0,textarea.value.length);
+
+  let copied=false;
+
+  try{
+    copied=document.execCommand("copy");
+  }catch(error){
+    copied=false;
+  }
+
+  textarea.remove();
+
+  if(copied){
+
+    toast("精神档案已复制");
+
+  }else{
+
+    window.prompt("请手动复制你的精神档案：",text);
+
+  }
+
+}
+
+</script>
+</body>
+</html>
